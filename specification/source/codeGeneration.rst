@@ -8,7 +8,7 @@ Introduction
 
 This section describes the translation of control sequences expressed
 in CDL to a building automation system (BAS). The translation needs to be
-done only if the target BAS does not support CDL. 
+done only if the target BAS does not support CDL.
 
 Translating the *CDL library* to a BAS to make it
 available as part of a product line needs to be done only when
@@ -35,7 +35,7 @@ in a verification test module, consists of the following steps:
    or as a CXF representation, which is serialized in JSON-LD.
 
 3. Import of the FMU-ME in the runtime environment, or translation of the
-   CXF representation of the control sequence to the language used by the 
+   CXF representation of the control sequence to the language used by the
    target BAS.
 
 
@@ -47,7 +47,7 @@ and translating it into different target platforms.
 .. figure:: img/codeExport.*
    :width: 700 px
 
-   Overview of CDL control sequence creation, verification and 
+   Overview of CDL control sequence creation, verification and
    translation into differne target platforms.
 
 
@@ -104,15 +104,15 @@ CDL has no ``null`` value.
 Translation of a Control Sequence using a Intermediate CXF (JSON-LD) Format
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Control companies that choose to not use the C-code generation approach or 
-the FMI standard to execute CDL-compliant control sequences can develop translators 
-from CDL to their BAS's programming language. To aid in this process, an intermediate 
+Control companies that choose to not use the C-code generation approach or
+the FMI standard to execute CDL-compliant control sequences can develop translators
+from CDL to their BAS's programming language. To aid in this process, an intermediate
 Control eXchange Format (CXF) can be used. As mentioned in :numref:`sec_cxf`
-CXF is a JSON-LD representation of a CDL sequence, serialized in JSON. 
+CXF is a JSON-LD representation of a CDL sequence, serialized in JSON.
 `Modelica-json <https://github.com/lbl-srg/modelica-json>`_
-is an implementation of such a CDL to CXF translator. 
-This translator first parses CDL-compliant control sequences to an abstract 
-syntax tree in JSON format and then generates a CXF representation from it. 
+is an implementation of such a CDL to CXF translator.
+This translator first parses CDL-compliant control sequences to an abstract
+syntax tree in JSON format and then generates a CXF representation from it.
 ``Modelica-json`` can also parse Modelica code and it
 can generate the following output formats:
 
@@ -123,14 +123,14 @@ can generate the following output formats:
 4. a CXF representation of the control sequence (``cxf``) and
 5. an html-formated documentation of the control sequence (``doc`` and ``doc+``).
 
-Please refer to the ``modelica-json`` documentation for more information. 
+Please refer to the ``modelica-json`` documentation for more information.
 
-To translate CDL-compliant control sequences to the programming language that is 
-used by the target BAS, ``cxf`` output format is most 
-suited. Developers can choose to treat the CXF representation as a 
+To translate CDL-compliant control sequences to the programming language that is
+used by the target BAS, ``cxf`` output format is most
+suited. Developers can choose to treat the CXF representation as a
 simple JSON file or as a linked-data Resource Description Framework (RDF) graph.
 The latter option is recommended if the target BAS
-supports RDF or other semantic web technologies. 
+supports RDF or other semantic web technologies.
 
 
 As an illustrative example, consider the composite control block shown in
@@ -213,7 +213,7 @@ Export of a Control Sequence or a Verification Test using the FMI Standard
 This section describes how to export a control sequence, or a verification test,
 using the :term:`FMI standard<Functional Mockup Interface>`.
 In this workflow, the intermediate format
-that is used is FMI for model exchange or FMI for co-simulation, as it is an 
+that is used is FMI for model exchange or FMI for co-simulation, as it is an
 open standard, and because FMI
 can easily be integrated into tools for controls or verification
 using a variety of languages.
@@ -249,7 +249,6 @@ Finally, to import the FMU-ME in a runtime environment, various tools can be use
 * Tools based on Java:
 
   * JFMI (https://ptolemy.berkeley.edu/java/jfmi/)
-  * JavaFMI (https://bitbucket.org/siani/javafmi/wiki/Home)
 
 * Tools based on C:
 
@@ -262,7 +261,7 @@ Finally, to import the FMU-ME in a runtime environment, various tools can be use
   * Impact (https://www.modelon.com/modelon-impact/)
   * Dymola (https://www.3ds.com/products-services/catia/products/dymola/)
   * MapleSim (https://www.maplesoft.com/products/maplesim/)
-  * SimulationX (https://www.esi-group.com/products/system-simulation)
+  * SimulationX
   * SystemModeler (https://www.wolfram.com/system-modeler/)
 
 See also https://fmi-standard.org/tools/ for other tools.
@@ -294,32 +293,10 @@ in :numref:`fig_cdl_ssp`.
 
 .. _fig_cdl_ssp:
 
-.. uml::
-   :caption: Translation of CDL to SSP.
-   :width: 550 px
+.. figure:: img/uml/codeGeneration_01.*
+   :width: 550px
 
-   skinparam componentStyle uml2
-
-   scale 450 width
-
-     database "CDL library" as cdl_lib {
-     }
-     database "FMU repository" as fmu_lib {
-     }
-
-     cdl_lib -r-> fmu_lib: generate
-
-     [CDL-compliant\nsequence]
-
-     [FMU (ME or CS)]
-
-     [CDL-compliant\nsequence] -r-> [FMU (ME or CS)] : translate
-
-     [FMU (ME or CS)] -r-> [SSP-compliant\nspecification] : translate
-
-     fmu_lib -> [FMI Composer] : uses
-
-     [SSP-compliant\nspecification] -d-> [FMI Composer] : import
+   Translation of CDL to SSP.
 
 
 In such a workflow, a control vendor would translate the elementary CDL blocks

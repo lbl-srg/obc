@@ -10,7 +10,7 @@ This section specifies the Control Description Language (CDL),
 a declarative language that can be used to express control sequences using block-diagrams.
 CDL has been developed originally in the OpenBuildingControl project, and then
 underwent updates through the ASHRAE Standard 231 Committee and is now standardized as
-`ANSI/ASHRAE Standard 231 <https://store.accuristech.com/standards/ashrae-231-2026?product_id=3062190&srsltid=AfmBOor4LI6pHj69qLp_s89ODflZl9S2qy_MXsHK6w6ttJ8dlCPSVoaP>`_.
+ANSI/ASHRAE Standard 231.
 This page gives an informal specification of CDL that is consistent with ANSI/ASHRAE Standard 231.
 A reference implementation of CDL as well as control sequences that were implemented using CDL are available
 from the `Modelica Buildings Library <https://simulationresearch.lbl.gov/modelica>`_.
@@ -46,35 +46,10 @@ the barrier to translate CDL to the programming language of a current control pr
 
 .. _fig_cdl_pro_lin:
 
-.. uml::
-   :caption: Translation of CDL to the CDL-JSON intermediate format and to a product line, a semantic model or English language documentation.
-   :width: 550 px
+.. figure:: img/uml/cdl_01.*
+   :width: 550px
 
-   skinparam componentStyle uml2
-
-     [CDL]
-
-     [CDL-JSON]
-
-     [point list]
-
-     [English language documentation]
-
-     [current control\nproduct line]
-
-     [future control\nproduct line\nbased on CDL]
-
-     [CDL] -d-> [CDL-JSON]
-
-     [CDL-JSON] --> [current control\nproduct line]
-
-     [CDL-JSON] --> [English language documentation]
-
-     [CDL-JSON] --> [semantic model]
-
-     [CDL-JSON] --> [point list]
-
-     [CDL] ---> [future control\nproduct line\nbased on CDL]
+   Translation of CDL to the CDL-JSON intermediate format and to a product line, a semantic model or English language documentation.
 
 
 To put CDL in context, and to introduce terminology, :numref:`fig_cdl_pro_lin` shows the translation of CDL to a control product line
@@ -605,7 +580,7 @@ to implement composite blocks (:numref:`sec_com_blo`).
        and open ``Buildings/package.mo`` in the graphical model editor of
        `OpenModelica <https://www.openmodelica.org/?id=78:omconnectioneditoromedit&catid=10:main-category>`_,
        `Impact <https://www.modelon.com/modelon-impact/>`_, or
-       `Dymola <https://discover.3ds.com/free-trial-version-of-dymola-for-windows>`_.
+       `Dymola <https://discover.3ds.com/free-trial-version-dymola-for-windows>`_.
        All models in the `Examples` and `Validation` packages can be simulated with these tools.
 
 An actual implementation of an elementary block
@@ -1871,8 +1846,8 @@ Semantic Information
 
 The buildings industry has started to integrate different metadata languages such as
 `Brick <https://brickschema.org/>`_ and `Project Haystack <https://project-haystack.org/>`_ into their
-control software and technology. `ASHRAE Standard 223p <https://www.ashrae.org/news/esociety/ashrae-bacnet-committee-works-with-other-organizations-on-new-standard>`_
-is another upcoming metadata language that will describe the equipment topology in buildings and also
+control software and technology. ASHRAE Standard 223p
+is upcoming metadata language that will describe the equipment topology in buildings and also
 the flow of different media. This section specifies the syntax to support these metadata
 languages and include the semantic information represented using these languages in a CDL class.
 
@@ -1926,7 +1901,7 @@ the URL to the language.
 The ``version`` represents the version of the
 ``<metadataLanguageName>`` used in a particular class. The ``format`` represents the
 format that the semantic information is expressed in. The format shall be expressed using
-`MIME types <https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/MIME_types>`_.
+`MIME types <https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/MIME_types>`_.
 
 The optional ``naturalLanguageDefinition`` shall have the following syntax:
 
@@ -1938,7 +1913,7 @@ The optional ``naturalLanguageDefinition`` shall have the following syntax:
      semantic(naturalLanguageDefinition="<naturalLanguageName>" ["informative text"])));
 
 where ``<naturalLanguageName>`` shall be replaced with the indicator of the natural language,
-represented using the `ISO-639 <https://www.iso.org/iso-639-language-codes.html>`_ language
+represented using the ISO-639 language
 codes and
 ``["informative text"]`` is an optional description of the language. All
 ``<naturalLanguageName>`` metadata will be in the format ``text/plain``.
@@ -2060,7 +2035,7 @@ as separate file, the following syntax shall be followed:
 semantic model existing on the file system at "/home/user/soda_hall/soda_brick.ttl"
 and a "Project-Haystack 3.9.12 application/ld+json" semantic model
 on the network at the URL
-"https://project-haystack.org/example/download/alpha.jsonld".
+"https://project-haystack.org".
 
 Example:
 
