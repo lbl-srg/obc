@@ -12,7 +12,7 @@ the control sequence as mentioned in [Scenario 1](https://obc.lbl.gov/specificat
 
 ## Setup
 
-* Run `pip install -r requirements.txt`
+* Install [`uv`](https://docs.astral.sh/uv/) and sync the locked environment: `uv sync --locked`
 * Install OpenModelica
   * [OpenModelica for Linux](https://www.openmodelica.org/download/download-linux)
   * [OpenModelica for Windows](https://www.openmodelica.org/download/download-windows)
@@ -37,11 +37,11 @@ the control sequence as mentioned in [Scenario 1](https://obc.lbl.gov/specificat
 * Write a file that maps the names and units of CDL points to the corresponding real controller's
   points and units (See [example](https://obc.lbl.gov/specification/verification.html#ver-poi-map)).
 
-```python verify_cdl_sequence.py --config <config_filename>.json```
+```uv run --locked python verify_cdl_sequence.py --config <config_filename>.json```
 
 ## Test
 
-```python verify_cdl_sequence.py --config config_test.json```
+```uv run --locked python verify_cdl_sequence.py --config config_test.json```
 
 This runs an unsuccessful test for the sequence
 `Buildings.Controls.OBC.ASHRAE.G36_PR1.TerminalUnits.SetPoints.Validation.ZoneTemperatures`

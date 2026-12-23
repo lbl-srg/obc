@@ -52,3 +52,4 @@ specification/build
 #########################
 examples/case_study_1/simulations
 examples/case_study_1/img
+.venv/

@@ -1,0 +1,44 @@
+[project]
+name = "obc-specification"
+version = "0.1.0"
+description = "Sphinx build dependencies for the OBC specification"
+requires-python = ">=3.12"
+dependencies = [
+    "alabaster==0.7.16",
+    "Babel==2.18.0",
+    "certifi==2026.11.20",
+    "charset-normalizer==3.5.3",
+    "colorama==0.4.6 ; sys_platform == 'win32'",
+    "docutils==0.23.1",
+    "idna==3.22",
+    "imagesize==2.0.1",
+    "Jinja2==3.1.6",
+    "latexcodec==3.0.1",
+    "MarkupSafe==3.0.4",
+    "packaging==26.4",
+    "pillow==13.0.0",
+    "pybtex==0.26.1",
+    "pybtex-docutils==1.0.3",
+    "Pygments==2.21.0",
+    "PyYAML==6.0.4",
+    "requests==2.34.2",
+    "roman==5.0",
+    "snowballstemmer==3.2.1",
+    "Sphinx==5.3.0",
+    "sphinx-bootstrap-theme==0.8.1",
+    "sphinxcontrib-applehelp==1.0.8",
+    "sphinxcontrib-bibtex==2.6.5",
+    "sphinxcontrib-devhelp==1.0.6",
+    "sphinxcontrib-htmlhelp==2.1.0",
+    "sphinxcontrib-jsmath==1.0.1",
+    "sphinxcontrib-qthelp==1.0.7",
+    "sphinxcontrib-serializinghtml==1.1.10",
+    "urllib3==2.8.0",
+]
+
+[tool.uv]
+exclude-newer = "3 days"
+package = false
+override-dependencies = [
+    "docutils==0.23.1",
+]
