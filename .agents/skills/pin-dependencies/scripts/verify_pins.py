@@ -258,14 +258,27 @@ def version_in_osv_affected(ver_str: str, aff: dict) -> tuple[bool, list[str]]:
 
 def build_uv_env() -> dict[str, str]:
     uv_env = os.environ.copy()
-    if "UV_PYTHON_INSTALL_DIR" not in uv_env:
-        default_py_dir = pathlib.Path.home() / ".local" / "share" / "uv" / "python"
-        try:
-            default_py_dir.mkdir(parents=True, exist_ok=True)
-            with tempfile.NamedTemporaryFile(dir=default_py_dir):
-                pass
-        except OSError:
-            uv_env["UV_PYTHON_INSTALL_DIR"] = str(pathlib.Path(tempfile.gettempdir()) / "uv-python")
+    for var in (
+        "UV_PYTHON",
+        "VIRTUAL_ENV",
+        "CONDA_PREFIX",
+        "UV_PROJECT",
+        "UV_PROJECT_ENVIRONMENT",
+        "UV_PYTHON_PREFERENCE",
+        "UV_NO_MANAGED_PYTHON",
+    ):
+        uv_env.pop(var, None)
+    uv_env["UV_PYTHON_DOWNLOADS"] = "automatic"
+    target_py_dir = pathlib.Path(
+        uv_env.get("UV_PYTHON_INSTALL_DIR")
+        or (pathlib.Path.home() / ".local" / "share" / "uv" / "python")
+    )
+    try:
+        target_py_dir.mkdir(parents=True, exist_ok=True)
+        with tempfile.NamedTemporaryFile(dir=target_py_dir):
+            pass
+    except OSError:
+        uv_env["UV_PYTHON_INSTALL_DIR"] = str(pathlib.Path(tempfile.gettempdir()) / "uv-python")
     return uv_env
 
 
