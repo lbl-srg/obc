@@ -20,9 +20,3 @@ To install `uv` on Linux or macOS:
 ```
 curl -LsSf https://astral.sh/uv/install.sh | sh
 ```
-
-or via pip:
-
-```
-pip install uv
-```

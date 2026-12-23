@@ -4,7 +4,7 @@
 # You can set these variables from the command line.
 #SPHINXOPTS    = -W
 export UV_CACHE_DIR ?= $(HOME)/.cache/uv
-SPHINXBUILD   = uv run --python 3.12 --with-requirements requirements.txt sphinx-build
+SPHINXBUILD   = UV_PROJECT_ENVIRONMENT="$(UV_CACHE_DIR)/envs/obc-specification" uv run --locked --project . --python 3.12 sphinx-build
 PAPER         =
 BUILDDIR      = build
 # Bitbucket user name

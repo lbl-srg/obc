@@ -1,5 +1,7 @@
 # This makefile runs the verification tests.
 # It is used for the continuous integration testing.
 #
+UV ?= uv
+
 test-verification:
-	python3 -m unittest test/test_verification_outputs.py
+	$(UV) run --locked --project . python -m unittest test/test_verification_outputs.py

@@ -6,7 +6,6 @@ python:
   - "3.8"
 
 cache:
-  pip: true
   directories:
     - $HOME/.cache/uv
 
@@ -47,7 +46,8 @@ before_install:
       echo "Set up modelica-buildings at ${MODELICAPATH}";
 
 install:
-  - pip3 install uv
+  - curl -LsSf https://astral.sh/uv/0.13.7/install.sh | sh
+  - export PATH="$HOME/.local/bin:$PATH"
 
 # Execute tests
 script:
@@ -58,9 +58,4 @@ script:
     make linkcheck SPHINXOPTS=-W
   - |
     cd ${TRAVIS_BUILD_DIR}/software/verification
-    python -m venv venv
-    source venv/bin/activate
-    pip install -r ${TRAVIS_BUILD_DIR}/software/verification/requirements.txt
     make test-verification
-    deactivate
-    rm -rf venv
